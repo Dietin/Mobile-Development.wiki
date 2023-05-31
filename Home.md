@@ -18,7 +18,7 @@ Response body:
 
 ***
 
-**Contoh valid:** `HTTP 1.1/200`
+**Contoh valid:** `HTTP 1.1/200 OK`
 ```json
 {
   "error": false,
@@ -34,7 +34,7 @@ Response body:
 
 ***
 
-**Contoh valid:** `HTTP 1.1/201`
+**Contoh valid:** `HTTP 1.1/201 Created`
 ```json
 {
   "message": "Berhasil mendaftarkan user.",
@@ -49,7 +49,7 @@ Response body:
 
 ***
 
-**Contoh valid:** `HTTP 1.1/200`
+**Contoh valid:** `HTTP 1.1/200 OK`
 ```json
 {
   "message": "Berhasil melakukan log out"
@@ -58,7 +58,7 @@ Response body:
 
 ***
 
-**Contoh invalid:** `HTTP 1.1/201`
+**Contoh invalid:** `HTTP 1.1/201 Created`
 ```json
 {
   "error": false,
@@ -75,7 +75,7 @@ Data user yang register harus dimasukkan ke dalam variabel `data`, bukan `user`.
 
 ***
 
-**Contoh invalid:** `HTTP 1.1/200`
+**Contoh invalid:** `HTTP 1.1/200 OK`
 ```json
 {
   "error": false,
@@ -91,7 +91,7 @@ Ambigu: tidak diketahui ini request untuk apa karena tidak ada `message`.
 
 ***
 
-**Contoh invalid:** `HTTP 1.1/200`
+**Contoh invalid:** `HTTP 1.1/200 OK`
 ```json
 {
   "error": false,
@@ -132,7 +132,7 @@ Response body:
   - Menggunakan `$validation->errors()` akan memberi output yang sesuai
   - Contoh: `"email": ["The email has already been taken."]`
 
-**Contoh valid:** `HTTP 1.1/422`
+**Contoh valid:** `HTTP 1.1/422 Unprocessable Entity`
 ```json
 {
   "message": "Registrasi gagal. Silakan periksa semua bagian yang ditandai.",
@@ -146,7 +146,7 @@ Response body:
 
 ***
 
-**Contoh valid:** `HTTP 1.1/422`
+**Contoh valid:** `HTTP 1.1/422 Unprocessable Entity`
 ```json
 {
   "message": "Registrasi gagal. Silakan periksa semua bagian yang ditandai.",
@@ -163,7 +163,7 @@ Response body:
 
 ***
 
-**Contoh invalid:** `HTTP 1.1/401`
+**Contoh invalid:** `HTTP 1.1/400 Bad Request`
 ```json
 {
   "message": "Unknown error.",
@@ -181,7 +181,7 @@ Message tidak jelas.
 
 ***
 
-**Contoh valid:** `HTTP 1.1/200`
+**Contoh valid:** `HTTP 1.1/200 OK`
 ```json
 {
   "message": "Registrasi gagal. Silakan periksa semua bagian yang ditandai.",
@@ -195,7 +195,7 @@ Message tidak jelas.
   }
 }
 ```
-Response code salah.
+Response code salah (`200 OK`).
 
 ### Jika request gagal (server error)
 Response code: 5xx (contoh `500 Internal Server Error`, `503 Service Unavailable`)
